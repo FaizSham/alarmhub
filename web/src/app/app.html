@@ -1,0 +1,15 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <input formControlName="name" placeholder="Name" />
+  <input formControlName="location" placeholder="Location" />
+  <button type="submit">Add</button>
+</form>
+
+@for (e of errors(); track e) {
+  <p style="color: red">{{ e }}</p>
+}
+
+<ul>
+  @for (d of devices(); track d.id) {
+    <li>{{ d.name }} - {{ d.location }}</li>
+  }
+</ul>
